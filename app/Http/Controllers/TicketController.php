@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Jobs\LogTicketCreated;
 use App\Models\Ticket;
 use App\Models\TicketActivity;
 use Illuminate\Http\RedirectResponse;
@@ -50,16 +51,12 @@ class TicketController extends Controller
             'priority' => $validated['priority'],
         ]);
 
-        TicketActivity::create([
-            'ticket_id' => $ticket->id,
-            'user_id' => $request->user()?->id,
-            'type' => 'created',
-            'body' => 'Ticket créé.',
-            'meta' => [
-                'status' => $ticket->status,
-                'priority' => $ticket->priority,
-            ],
-        ]);
+        LogTicketCreated::dispatch(
+            $ticket->id,
+            $request->user()?->id,
+            $ticket->status,
+            $ticket->priority,
+        );
 
         return redirect()
             ->route('tickets.show', $ticket)
