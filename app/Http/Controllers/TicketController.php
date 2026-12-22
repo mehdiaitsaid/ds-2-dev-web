@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 use App\Models\Ticket;
 use Illuminate\Http\Request;
+use App\Jobs\LogTicketCreated;
 
 class TicketController extends Controller
 {
@@ -22,7 +23,8 @@ class TicketController extends Controller
             'priority' => 'required|in:low,normal,high',
         ]);
 
-        Ticket::create($data);
+        $ticket = Ticket::create($data);
+        LogTicketCreated::dispatch($ticket->id);
 
         return redirect()->route('tickets.index');
     }

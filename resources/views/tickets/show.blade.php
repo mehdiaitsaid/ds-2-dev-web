@@ -17,3 +17,11 @@
     </select>
     <button>Modifier le statut</button>
 </form>
+<h2>Historique</h2>
+<ul>
+    @forelse ($ticket->activities as $activity)
+        <li>{{ $activity->created_at->format('d/m/Y H:i') }} : {{ $activity->message }}</li>
+    @empty
+        <li>Aucun événement.</li>
+    @endforelse
+</ul>

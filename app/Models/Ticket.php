@@ -7,4 +7,8 @@ use Illuminate\Database\Eloquent\Model;
 class Ticket extends Model
 {
     protected $fillable = ['title', 'description', 'priority', 'status'];
+
+    public function activities(){
+        return $this->hasMany(TicketActivity::class);
+    }
 }
