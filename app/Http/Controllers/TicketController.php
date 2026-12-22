@@ -26,4 +26,18 @@ class TicketController extends Controller
 
         return redirect()->route('tickets.index');
     }
+
+    public function show(Ticket $ticket){
+        return view('tickets.show', compact('ticket'));
+    }
+
+    public function update(Request $request, Ticket $ticket){
+        $data = $request->validate([
+            'status' => 'required|in:new,in_progress,resolved',
+        ]);
+
+        $ticket->update($data);
+
+        return redirect()->route('tickets.show', $ticket);
+    }
 }
