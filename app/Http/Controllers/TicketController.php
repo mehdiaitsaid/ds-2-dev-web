@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreTicketRequest;
+use App\Jobs\LogTicketCreated;
 use App\Models\Ticket;
 use Illuminate\Http\Request;
 
@@ -23,6 +24,8 @@ class TicketController extends Controller
     public function store(StoreTicketRequest $request)
     {
         $ticket = Ticket::create($request->validated());
+
+        LogTicketCreated::dispatch($ticket->id);
 
         return redirect()->route('tickets.show', $ticket)->with('success', 'Demande créée.');
     }

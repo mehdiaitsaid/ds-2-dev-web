@@ -13,7 +13,11 @@ return new class extends Migration
     {
         Schema::create('tickets', function (Blueprint $table) {
             $table->id();
-            $table->timestamps();
+            $table->string('title');
+            $table->text('description');
+            $table->string('priority')->default('normal'); // low, normal, high
+            $table->string('status')->default('new');      // new, in_progress, resolved
+            $table->timestamps(); // created_at + updated_at
         });
     }
 

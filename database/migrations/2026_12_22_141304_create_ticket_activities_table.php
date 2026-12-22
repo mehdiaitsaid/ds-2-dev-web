@@ -13,6 +13,10 @@ return new class extends Migration
     {
         Schema::create('ticket_activities', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('ticket_id')
+                ->constrained('tickets')
+                ->cascadeOnDelete();
+            $table->string('message');
             $table->timestamps();
         });
     }
