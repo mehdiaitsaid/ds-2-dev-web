@@ -1,17 +1,11 @@
 
 <!DOCTYPE html>
 <html lang="fr">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 <head>
     <meta charset="UTF-8">
     <title>HelpDesk Express</title>
-    <style>
-        body { font-family: sans-serif; max-width: 800px; margin: 30px auto; }
-        table { width: 100%; border-collapse: collapse; }
-        th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
-        input, textarea, select { display: block; width: 100%; margin-bottom: 10px; padding: 6px; }
-        .success { color: green; }
-        .error { color: red; }
-    </style>
+   
 </head>
 <body>
     <h1><a href="{{ route('tickets.index') }}">HelpDesk Express</a></h1>
